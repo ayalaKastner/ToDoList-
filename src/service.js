@@ -1,26 +1,30 @@
 import axios from 'axios';
 
-const apiUrl = "https://localhost:7271"
+const apiUrl = "http://localhost:5185"
 
 export default {
   getTasks: async () => {
-    const result = await axios.get(`${apiUrl}/items`)    
+    const result = await axios.get(`${apiUrl}/tasks`)    
     return result.data;
   },
 
   addTask: async(name)=>{
-    console.log('addTask', name)
-    //TODO
-    return {};
+    const result = await axios.post(`${apiUrl}/addTask`,{
+      name: name,
+      IsComplete:false
+    })    
+    return result.data;
   },
 
   setCompleted: async(id, isComplete)=>{
-    console.log('setCompleted', {id, isComplete})
-    //TODO
+    const result=await axios.post(`${apiUrl}/tasks/${id}`,{
+      id:id,
+      isComplete:isComplete
+    })
     return {};
   },
 
-  deleteTask:async()=>{
-    console.log('deleteTask')
+  deleteTask:async(id)=>{
+    await axios.delete(`${apiUrl}/tasks/${id}`)
   }
 };

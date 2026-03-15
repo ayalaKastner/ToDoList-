@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import service from './service.js';
 
 function App() {
+ 
   const [newTodo, setNewTodo] = useState("");
   const [todos, setTodos] = useState([]);
 
@@ -34,7 +35,7 @@ function App() {
   return (
     <section className="todoapp">
       <header className="header">
-        <h1>todos</h1>
+        <h1>GoodLuck:)</h1>
         <form onSubmit={createTodo}>
           <input className="new-todo" placeholder="Well, let's take on the day" value={newTodo} onChange={(e) => setNewTodo(e.target.value)} />
         </form>
